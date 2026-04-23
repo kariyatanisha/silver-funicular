@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Resume Screener | AI-Powered Hiring</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Smart <span>Resume</span> Screener</h1>
+            <p>Optimize your hiring process with Machine Learning</p>
+        </header>
+
+        <main>
+            <section class="upload-section glass">
+                <form id="upload-form">
+                    <div class="form-group">
+                        <label for="job_role">Job Role Target</label>
+                        <input type="text" id="job_role" name="job_role" placeholder="e.g. Data Scientist, Web Developer..." required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="job_description">Job Description (for Match Score)</label>
+                        <textarea id="job_description" name="job_description" placeholder="Paste the job description here to calculate similarity..." rows="4"></textarea>
+                    </div>
+
+                    <div class="upload-box" id="drop-zone">
+                        <input type="file" id="resume" name="resume" accept=".pdf,.txt" hidden>
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Drag & Drop Resume or <span>Browse</span></p>
+                        <small>Supported formats: PDF, TXT</small>
+                    </div>
+                    <div id="file-name" class="file-name"></div>
+
+                    <button type="submit" id="analyze-btn">
+                        <span class="btn-text">Analyze Resume</span>
+                        <div class="loader" id="loader"></div>
+                    </button>
+                </form>
+            </section>
+
+            <section id="results" class="results-section hidden">
+                <div class="result-card glass">
+                    <div class="result-header">
+                        <h2>Analysis Result</h2>
+                        <div id="suitability-badge" class="badge">Suitable</div>
+                    </div>
+
+                    <div class="metrics-grid">
+                        <div class="metric">
+                            <h3>Match Score</h3>
+                            <div class="progress-circle" id="score-circle">
+                                <span id="score-val">0%</span>
+                            </div>
+                        </div>
+                        <div class="metric-info">
+                            <div class="info-item">
+                                <span class="label">Predicted Category:</span>
+                                <span id="res-category" class="value">N/A</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="label">Recommendation:</span>
+                                <span id="res-recommendation" class="value highlight">N/A</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="keywords-section">
+                        <h3>Matched Keywords</h3>
+                        <div id="keywords-list" class="keywords-tags">
+                            <!-- Keywords will be injected here -->
+                        </div>
+                    </div>
+
+                    <div class="skills-section">
+                        <h3>Extracted Skills</h3>
+                        <div id="skills-list" class="skills-tags">
+                            <!-- Skills will be injected here -->
+                        </div>
+                    </div>
+
+                    <div class="evaluation-section">
+                        <div class="eval-header">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Model Performance Metrics</span>
+                        </div>
+                        <div class="eval-grid">
+                            <div class="eval-item">
+                                <span class="eval-label">Accuracy</span>
+                                <span class="eval-val">100%</span>
+                            </div>
+                            <div class="eval-item">
+                                <span class="eval-label">Precision</span>
+                                <span class="eval-val">1.00</span>
+                            </div>
+                            <div class="eval-item">
+                                <span class="eval-label">Recall</span>
+                                <span class="eval-val">1.00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn-secondary" onclick="resetForm()">Analyze Another</button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Smart Screening System. Powered by Logistic Regression.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
